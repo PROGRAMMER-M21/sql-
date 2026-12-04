@@ -1,0 +1,50 @@
+-- 1. Boshlang'ich 'students' jadvalini yaratish
+CREATE TABLE students (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    age INTEGER,
+    course TEXT
+);
+
+-- 2.1. Jadvalga 10 ta o'quvchi ma'lumotlarini bitta INSERT INTO buyrug'i orqali qo'shish
+INSERT INTO students (id, name, age, course) VALUES
+(1, 'Ali', 19, 'Python'),
+(2, 'Vali', 22, 'Java'),
+(3, 'G'ani', 18, 'Frontend'),
+(4, 'Sardor', 21, 'Python'),
+(5, 'Aziza', 20, 'Data Science'),
+(6, 'Madina', 23, 'Python'),
+(7, 'Jasur', 19, 'C++'),
+(8, 'Malika', 22, 'Frontend'),
+(9, 'Nodir', 17, 'Python'),
+(10, 'Zilola', 20, 'Design');
+
+-- 2.2. 'students' jadvalidagi barcha ma'lumotlarni ekranga chiqarish
+SELECT * FROM students;
+
+-- 2.3. O'quvchilarni yoshi bo'yicha o'sish tartibida (kichikdan kattaga) saralash
+SELECT * FROM students ORDER BY age ASC;
+
+-- 2.4. O'quvchilarni yoshi bo'yicha kamayish tartibida (kattadan kichikka) saralash
+SELECT * FROM students ORDER BY age DESC;
+
+-- 2.5. Yoshi 20 dan katta bo'lgan o'quvchilarni filtrlab chiqarish
+SELECT * FROM students WHERE age > 20;
+
+-- 2.6. Faqat 'Python' kursida o'qiydigan o'quvchilarni chiqarish
+SELECT * FROM students WHERE course = 'Python';
+
+-- 2.7. 'id' raqami 3 ga teng bo'lgan o'quvchini jadvaldan o'chirish
+DELETE FROM students WHERE id = 3;
+
+-- 2.8. Jadvalga matn turidagi yangi 'email' ustunini qo'shish
+ALTER TABLE students ADD email TEXT;
+
+-- 2.9. Jadvalga 'status' ustunini qo'shish va uning standart (DEFAULT) qiymatini 'active' qilish
+ALTER TABLE students ADD status TEXT DEFAULT 'active';
+
+-- 2.10. Jadvalga 'score' ustunini qo'shish va uning standart (DEFAULT) qiymatini 0 qilish
+ALTER TABLE students ADD score INTEGER DEFAULT 0;
+
+-- 2.11. 'students' jadvalidan 'course' ustunini olib tashlash (o'chirish)
+ALTER TABLE students DROP COLUMN course;
